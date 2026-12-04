@@ -40,3 +40,54 @@ p,li {
   margin-left: 0.5em;
 }
 
+
+// Venue badges: hue = research area, shade = specific venue.
+// Light shades get dark text so every badge stays readable.
+$badge-venues: (
+  // security — blues
+  sp:         (#0d3b8e, #fff),
+  usenix-sec: (#1565c0, #fff),
+  ccs:        (#2b7fd9, #fff),
+  ndss:       (#7cbcf5, #0b2545),
+  acsac:      (#c5e0fa, #0b2545),
+  // privacy — purples
+  pets:       (#6f42c1, #fff),
+  wpes:       (#c3b0ec, #2a1458),
+  // network measurement — greens
+  imc:        (#1b5e20, #fff),
+  pam:        (#3f9142, #fff),
+  newgeo:     (#b5e0b7, #10381a),
+  // networking — teals
+  sigcomm:    (#00695c, #fff),
+  caris:      (#80cbc4, #00352e),
+  // network science / math — oranges
+  netscicom:  (#b8500a, #fff),
+  complenet:  (#e8853a, #3a1a00),
+  jcmcc:      (#f8cfa5, #3a1a00),
+  // awards — gold
+  award:      (#ffd33d, #000)
+);
+
+@each $name, $c in $badge-venues {
+  .badge--#{$name} {
+    background-color: nth($c, 1);
+    color: nth($c, 2);
+  }
+}
+
+.pdf-link {
+  color: #c0392b;
+  text-decoration: none;
+
+  &:visited {
+    color: #c0392b;
+  }
+
+  &:hover {
+    color: #8e2a1f;
+  }
+}
+
+.web-link {
+  text-decoration: none;
+}
